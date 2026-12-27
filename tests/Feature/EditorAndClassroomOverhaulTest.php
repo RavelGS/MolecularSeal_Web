@@ -211,7 +211,7 @@ class EditorAndClassroomOverhaulTest extends TestCase
                 'name' => 'Tugas Seri B Revisi',
                 'case_id' => 'K2',
                 'book_version_id' => $book->id,
-                'due_on' => '2026-12-25',
+                'due_on' => now()->addDays(7)->toDateString(),
                 'max_attempts' => 3,
                 'show_discussion' => '0',
             ])

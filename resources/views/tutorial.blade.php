@@ -72,7 +72,7 @@
             <article class="tut-step">
                 <span class="tut-step-num">3</span>
                 <h3>Catat Pilihan Pertama</h3>
-                <p class="muted">Baik di buku cetak maupun mode tugas kelas, <strong>pilihan pertama</strong> tiap soal wajib menentukan skor akhir dan ending cerita yang Anda dapatkan.</p>
+                <p class="muted">Baik di buku cetak maupun mode tugas kelas, <strong>pilihan pertama</strong> tiap soal wajib menentukan skor akhir. Di MS60 R1, ikuti kode bukti dan keputusan di buku untuk menemukan akhir cerita.</p>
             </article>
         </div>
         <div class="notice">
@@ -95,7 +95,7 @@
             <article class="tut-flow-node is-ar">
                 <span class="eyebrow">Langkah 3 · Hlm. 40</span>
                 <h3>Gerbang Hasil</h3>
-                <p class="muted">Setelah seluruh 10 soal wajib terisi, buka <strong>halaman 40</strong> untuk memeriksa total skor dan menentukan halaman Ending.</p>
+                <p class="muted">Setelah seluruh 10 soal wajib terisi, buka <strong>halaman 40</strong> untuk memeriksa jejak jawaban. Untuk MS60 R1, cocokkan lima bukti di halaman 51.</p>
             </article>
             <article class="tut-flow-node">
                 <span class="eyebrow">Langkah 4 · Hlm. 51</span>

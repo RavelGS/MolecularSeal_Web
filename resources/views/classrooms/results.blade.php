@@ -124,7 +124,9 @@
                     <section class="panel stack compact" style="background:var(--paper);">
                         <div class="split">
                             <strong>Percobaan {{ $attempt['ordinal'] }} · Nilai {{ $attempt['score'] ?? 'Dalam proses' }}</strong>
-                            @if($attempt['ending'])
+                            @if(!empty($attempt['story_ending_page']))
+                                <span class="badge done">Akhir cerita · hlm. {{ $attempt['story_ending_page'] }}</span>
+                            @elseif($attempt['ending'])
                                 <span class="badge {{ $attempt['ending'] === 'good' ? 'done' : ($attempt['ending'] === 'bad' ? 'wrong' : 'working') }}">Ending {{ $endingLabels[$attempt['ending']] }}</span>
                             @endif
                         </div>

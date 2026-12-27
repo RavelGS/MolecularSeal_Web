@@ -12,11 +12,11 @@ class Attempt extends Model
     use HasUuids;
 
     protected $fillable = ['assignment_id', 'user_id', 'classroom_guest_id', 'ordinal', 'score', 'ending', 'ending_page',
-        'submitted_at', 'started_at', 'finished_at', 'timing_source'];
+        'story_ending_page', 'decision_log', 'submitted_at', 'started_at', 'finished_at', 'timing_source'];
 
     protected function casts(): array
     {
-        return ['submitted_at' => 'datetime', 'started_at' => 'datetime', 'finished_at' => 'datetime'];
+        return ['submitted_at' => 'datetime', 'started_at' => 'datetime', 'finished_at' => 'datetime', 'decision_log' => 'array'];
     }
 
     public function assignment(): BelongsTo

@@ -1,3 +1,38 @@
+// Sticky header scroll state & mobile navigation drawer
+(() => {
+    const header = document.querySelector('[data-site-header]');
+    const toggle = document.querySelector('[data-nav-toggle]');
+    const panel = document.querySelector('[data-nav-panel]');
+    if (!header) return;
+
+    const syncScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', syncScroll, { passive: true });
+    syncScroll();
+
+    if (toggle && panel) {
+        const setOpen = (open) => {
+            header.classList.toggle('is-nav-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            toggle.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        };
+        toggle.addEventListener('click', () => setOpen(!header.classList.contains('is-nav-open')));
+        document.addEventListener('click', (event) => {
+            if (header.classList.contains('is-nav-open') && !header.contains(event.target)) {
+                setOpen(false);
+            }
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && header.classList.contains('is-nav-open')) {
+                setOpen(false);
+                toggle.focus();
+            }
+        });
+        panel.addEventListener('click', (event) => {
+            if (event.target.closest('a')) setOpen(false);
+        });
+    }
+})();
+
 // Delegated navigation & dialog handlers (safe across async reader swaps)
 document.addEventListener('change', (event) => {
     const select = event.target.closest('select[data-go]');
@@ -174,11 +209,12 @@ if (carousel) {
     start();
 }
 
-// Interactive 3D Animation Showcase Tabs (AN01-AN08) with Inline Video Player
+// Interactive 3D Animation Showcase Tabs (AN01-AN08) with Native HTML5 Video Player
 const arTabs = [...document.querySelectorAll('[data-ar-tab]')];
 if (arTabs.length) {
     const stage = document.querySelector('[data-ar-stage]');
-    const videoFrame = document.querySelector('[data-ar-video-frame]');
+    const videoPlayer = document.querySelector('[data-ar-video-player]');
+    const videoSource = videoPlayer?.querySelector('source');
     const preview = document.querySelector('[data-ar-preview]');
     const toggleModeBtn = document.querySelector('[data-ar-toggle-mode]');
     const badgeId = document.querySelector('[data-ar-badge-id]');
@@ -188,7 +224,10 @@ if (arTabs.length) {
     let showingVideo = true;
 
     const syncStageMode = () => {
-        if (videoFrame) videoFrame.hidden = !showingVideo;
+        if (videoPlayer) {
+            if (!showingVideo) videoPlayer.pause();
+            videoPlayer.hidden = !showingVideo;
+        }
         if (preview) preview.hidden = showingVideo;
         if (stage) stage.classList.toggle('is-video', showingVideo);
         if (toggleModeBtn) {
@@ -209,9 +248,16 @@ if (arTabs.length) {
                 t.classList.toggle('is-active', t === tab);
                 t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
             });
-            if (videoFrame && tab.dataset.arVideo) {
-                videoFrame.src = tab.dataset.arVideo;
-                videoFrame.title = `Video Animasi 3D ${tab.dataset.arId} - ${tab.dataset.arTitle}`;
+            if (videoPlayer && tab.dataset.arVideo) {
+                videoPlayer.pause();
+                if (tab.dataset.arImg) videoPlayer.poster = tab.dataset.arImg;
+                if (videoSource) {
+                    videoSource.src = tab.dataset.arVideo;
+                } else {
+                    videoPlayer.src = tab.dataset.arVideo;
+                }
+                videoPlayer.setAttribute('aria-label', `Video Animasi 3D ${tab.dataset.arId} - ${tab.dataset.arTitle}`);
+                videoPlayer.load();
             }
             if (preview && tab.dataset.arImg) {
                 preview.style.opacity = '0.35';

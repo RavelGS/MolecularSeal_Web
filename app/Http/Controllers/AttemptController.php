@@ -5,10 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\Assignment;
 use App\Models\ClassroomGuest;
 use App\Models\Attempt;
+use App\Models\CompanionRun;
+use App\Models\User;
 use App\Services\Assessment;
+use App\Services\CompanionRunService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -20,7 +24,8 @@ class AttemptController extends Controller
     {
         $attempt = $this->assessment->start($assignment, $request->user());
         $version = $assignment->bookVersion;
-        $entry = $version->catalog['cases'][$assignment->case_id]['entry_page'];
+        $case = $version->catalog['cases'][$assignment->case_id];
+        $entry = $case['companion_entry_page'] ?? $case['entry_page'];
         $answered = $attempt->answers()->pluck('choice', 'quiz_id');
         $remaining = $this->assessment->required($assignment)->first(fn (array $quiz): bool => !$answered->has($quiz['quiz_id']));
         $next = $answered->isEmpty() ? $entry : ($remaining['book_page'] ?? 40);
@@ -90,8 +95,11 @@ class AttemptController extends Controller
         $showSubmit = !$attempt->submitted_at && $number === 40;
         $links = !$attempt->submitted_at ? array_values(array_filter($page->links, fn (array $link): bool => !in_array($link[0], $blocked, true))) : [];
         $nextRequired = $required->first(fn (array $item): bool => !$answers->has($item['quiz_id']))['book_page'] ?? 40;
+        $companionRun = app(CompanionRunService::class)->serialize(
+            app(CompanionRunService::class)->forAttempt($request->user(), $attempt)
+        );
 
-        return view('book.attempt', compact('attempt', 'assignment', 'version', 'page', 'number', 'progress', 'required', 'answers', 'quiz', 'recordable', 'showSubmit', 'links', 'nextRequired'));
+        return view('book.attempt', compact('attempt', 'assignment', 'version', 'page', 'number', 'progress', 'required', 'answers', 'quiz', 'recordable', 'showSubmit', 'links', 'nextRequired', 'companionRun'));
     }
 
     public function answer(Request $request, Attempt $attempt): JsonResponse|RedirectResponse
@@ -112,6 +120,7 @@ class AttemptController extends Controller
         $this->owner($request, $attempt);
         $data = $request->validate(['answers' => ['sometimes', 'array', 'max:20'], 'answers.*' => ['required', Rule::in(['A', 'B', 'C'])]]);
         $result = $this->assessment->submit($attempt, $data['answers'] ?? []);
+        $this->refreshCompanion($request, $result);
 
         return $request->routeIs('api.*')
             ? response()->json(['data' => $this->payload($result)])
@@ -132,11 +141,48 @@ class AttemptController extends Controller
             'answers.*.quiz_id' => ['required', 'string', 'max:16', 'distinct'],
             'answers.*.choice' => ['required', Rule::in(['A', 'B', 'C'])],
             'answers.*.answered_at' => $date,
+            'story_ending_page' => ['nullable', 'integer', Rule::in([41, 42, 43, 52])],
+            'decision_log' => ['nullable', 'array', 'max:12'],
+            'companion_state' => ['nullable', 'array'],
         ]);
         $data['sessionId'] = strtolower($data['sessionId']);
-        $result = $this->assessment->sync($assignment, $request->user(), $data);
+        $result = DB::transaction(function () use ($request, $assignment, $data): Attempt {
+            $result = $this->assessment->sync($assignment, $request->user(), $data);
+            if (!$result->wasChanged('submitted_at')) {
+                return $result;
+            }
+            if (!empty($data['story_ending_page']) || !empty($data['decision_log'])) {
+                $result->update(array_filter([
+                    'story_ending_page' => $data['story_ending_page'] ?? null,
+                    'decision_log' => $data['decision_log'] ?? null,
+                ], fn ($v) => $v !== null));
+            }
+            if (!empty($data['companion_state']) && $request->user() instanceof User) {
+                app(CompanionRunService::class)->upsert($request->user(), $result->id, [
+                    'assignment_id' => $assignment->id,
+                    'attempt_id' => $result->id,
+                    'series' => $assignment->case_id === 'K2' ? 'B' : 'A',
+                    'phase' => 'done',
+                    'current_step' => 10,
+                    'current_page' => 60,
+                    'finished_at' => $data['finished_at'],
+                    'state' => $data['companion_state'],
+                ]);
+            }
+
+            $this->refreshCompanion($request, $result);
+
+            return $result;
+        });
 
         return response()->json(['data' => $this->payload($result, !($request->user() instanceof ClassroomGuest))]);
+    }
+
+    private function refreshCompanion(Request $request, Attempt $attempt): void
+    {
+        if ($request->user() instanceof User && CompanionRun::where('attempt_id', $attempt->id)->exists()) {
+            app(CompanionRunService::class)->forAttempt($request->user(), $attempt);
+        }
     }
 
     public function result(Request $request, Attempt $attempt): View
@@ -163,6 +209,7 @@ class AttemptController extends Controller
             'book_version' => $attempt->assignment->bookVersion->slug, 'case_id' => $attempt->assignment->case_id,
             'attempt' => $attempt->ordinal, 'status' => $attempt->submitted_at ? 'finished' : 'progress',
             'score' => $attempt->score, 'ending' => $attempt->ending, 'ending_page' => $attempt->ending_page,
+            'story_ending_page' => $attempt->story_ending_page, 'decision_log' => $attempt->decision_log,
             'answer_log' => $attempt->answerLog($revealDiscussion && (bool) $attempt->submitted_at && $attempt->assignment->show_discussion),
         ] + $attempt->timeline();
     }

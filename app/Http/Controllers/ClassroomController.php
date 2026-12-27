@@ -177,7 +177,8 @@ class ClassroomController extends Controller
                 },
                 'score' => $latest?->score,
                 'ending' => $latest?->ending,
-                'history' => $history->map(fn ($attempt): array => $attempt->only(['ordinal', 'score', 'ending'])
+                'story_ending_page' => $latest?->story_ending_page,
+                'history' => $history->map(fn ($attempt): array => $attempt->only(['ordinal', 'score', 'ending', 'story_ending_page'])
                     + $attempt->timeline() + ['answers' => $attempt->answerLog(true)])->all(),
             ];
         });

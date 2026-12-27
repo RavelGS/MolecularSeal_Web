@@ -35,7 +35,11 @@
             <p class="score">{{ $attempt->score }}<small> / 100</small></p>
         </div>
         <div class="stack compact" style="justify-items:end;">
-            <span class="badge {{ $endingBadge }}">Ending {{ $endingLabels[$attempt->ending] }}</span>
+            @if($attempt->story_ending_page)
+                <span class="badge done">Akhir cerita · hlm. {{ $attempt->story_ending_page }}</span>
+            @else
+                <span class="badge {{ $endingBadge }}">Ending {{ $endingLabels[$attempt->ending] }}</span>
+            @endif
             <small class="muted">Tersimpan {{ $attempt->submitted_at->format('d/m/Y H:i') }}</small>
         </div>
     </div>
@@ -45,7 +49,11 @@
         · Durasi <strong>{{ $durText }}</strong>
     </p>
     <div class="actions">
-        <a class="button primary" href="{{ route('attempt.read', [$attempt, $attempt->ending_page]) }}">Buka halaman ending</a>
+        @if($attempt->story_ending_page)
+            <p>Buka hlm. {{ $attempt->story_ending_page }} di buku MS60 R1, lalu lanjut ke hlm. 60.</p>
+        @else
+            <a class="button primary" href="{{ route('attempt.read', [$attempt, $attempt->ending_page]) }}">Buka halaman ending</a>
+        @endif
         @if($assignment->show_discussion)
             <a class="button" href="{{ route('attempt.read', [$attempt, 46]) }}">Buka pembahasan cetak</a>
         @endif

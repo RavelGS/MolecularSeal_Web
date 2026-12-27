@@ -13,14 +13,14 @@
     ];
 
     $arShowcase = [
-        ['id' => 'AN01', 'page' => 'Hlm. 5 · Q01',       'title' => 'Luka Pembuluh & Aliran Awal',       'mode' => 'Observasi',            'img' => 'images/ar/an01.png', 'drive_id' => '16MjKfMCqD5OcTtX3xZhdTVcvIxNwQTYh', 'desc' => 'Penampang dinding pembuluh darah dengan celah luka endotel dan aliran eritrosit sebelum sumbat terbentuk.'],
-        ['id' => 'AN02', 'page' => 'Hlm. 11 · Q16',      'title' => 'Kontak Awal Trombosit',             'mode' => 'Observasi',            'img' => 'images/ar/an02.png', 'drive_id' => '1TUzJw7XBEq_ySCiMpMGARlccKpND89_b', 'desc' => 'Pengamatan antarmuka trombosit pada kolagen subendotel tanpa membocorkan jembatan vWF sebelum ulasan.'],
-        ['id' => 'AN03', 'page' => 'Hlm. 7 · Q10',       'title' => 'Aktivasi Permukaan Kontak',         'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an03.png', 'drive_id' => '1Bvv5D66V9y-wUgq0rR0ddffp2_HcxNLk', 'desc' => 'Token faktor kontak mendekati permukaan uji (Pra 1-84) lalu berubah aktif secara berurutan pada mode Ulasan.'],
-        ['id' => 'AN04', 'page' => 'Hlm. 9 · Q12',       'title' => 'Sinyal Faktor Jaringan di Membran', 'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an04.png', 'drive_id' => '1h-xynaHGwhYNnMxpk6LMgW6dyj-WKJD0', 'desc' => 'Faktor jaringan (TF) tertanam pada dwilapis membran menanti pasangan VIIa saat ulasan dibuka.'],
-        ['id' => 'AN05', 'page' => 'Hlm. 19 · Q07',      'title' => 'Dua Jalur, Satu Titik Temu',        'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an05.png', 'drive_id' => '15N-5wDbfvy0yckOz9Bz2EsTdGb0hkSmB', 'desc' => 'Pertemuan kompleks IXa-VIIIa dan TF-VIIa menuju aktivasi faktor X menjadi Xa pada jalur bersama.'],
-        ['id' => 'AN06', 'page' => 'Hlm. 21 · Q09',      'title' => 'Perakitan Kompleks Protrombinase',  'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an06.png', 'drive_id' => '1oy0M-YoKxmy0c34anstAQ2TjtBvtl1aC', 'desc' => 'Xa, kofaktor Va, dan ion Ca²⁺ merakit kompleks di permukaan membran untuk mengubah protrombin menjadi trombin.'],
-        ['id' => 'AN07', 'page' => 'Hlm. 25 & 37 · Q08', 'title' => 'Pembentukan & Ikatan Silang Fibrin','mode' => 'Netral & Materi',      'img' => 'images/ar/an07.png', 'drive_id' => '1DYsSDeIgrUya-9m0DQMtSwlogaJ6tIej', 'desc' => 'Versi jaring netral untuk kuis h. 25, dan tahap stabilisasi ikatan silang oleh faktor XIIIa di h. 37.'],
-        ['id' => 'AN08', 'page' => 'Hlm. 39 → 38',       'title' => 'Fibrinolisis & Penguraian Bekuan',  'mode' => 'Materi Glosarium',     'img' => 'images/ar/an08.png', 'drive_id' => '1uNo13WMbZixO0fbiyaTIfUwaU7jzcDHW', 'desc' => 'Bidang irisan transparan membandingkan jaring fibrin utuh dan jaring yang diuraikan plasmin.'],
+        ['id' => 'AN01', 'page' => 'Hlm. 5 · Q01',       'title' => 'Luka Pembuluh & Aliran Awal',       'mode' => 'Observasi',            'img' => 'images/ar/an01.png', 'video' => 'videos/ar/an01.mp4', 'desc' => 'Penampang dinding pembuluh darah dengan celah luka endotel dan aliran eritrosit sebelum sumbat terbentuk.'],
+        ['id' => 'AN02', 'page' => 'Hlm. 11 · Q16',      'title' => 'Kontak Awal Trombosit',             'mode' => 'Observasi',            'img' => 'images/ar/an02.png', 'video' => 'videos/ar/an02.mp4', 'desc' => 'Pengamatan antarmuka trombosit pada kolagen subendotel tanpa membocorkan jembatan vWF sebelum ulasan.'],
+        ['id' => 'AN03', 'page' => 'Hlm. 7 · Q10',       'title' => 'Aktivasi Permukaan Kontak',         'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an03.png', 'video' => 'videos/ar/an03.mp4', 'desc' => 'Token faktor kontak mendekati berkas kolagen beruntai ganda (Pra 1-84) lalu berubah aktif secara berurutan pada mode Ulasan.'],
+        ['id' => 'AN04', 'page' => 'Hlm. 9 · Q12',       'title' => 'Sinyal Faktor Jaringan di Membran', 'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an04.png', 'video' => 'videos/ar/an04.mp4', 'desc' => 'Faktor jaringan (TF) tertanam pada dwilapis membran menanti pasangan VIIa saat ulasan dibuka.'],
+        ['id' => 'AN05', 'page' => 'Hlm. 19 · Q07',      'title' => 'Dua Jalur, Satu Titik Temu',        'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an05.png', 'video' => 'videos/ar/an05.mp4', 'desc' => 'Pertemuan kompleks IXa-VIIIa dan TF-VIIa menuju aktivasi faktor X menjadi Xa pada jalur bersama.'],
+        ['id' => 'AN06', 'page' => 'Hlm. 21 · Q09',      'title' => 'Perakitan Kompleks Protrombinase',  'mode' => 'Pra & Ulasan',         'img' => 'images/ar/an06.png', 'video' => 'videos/ar/an06.mp4', 'desc' => 'Xa, kofaktor Va, dan ion Ca²⁺ merakit kompleks di permukaan membran untuk mengubah protrombin menjadi trombin.'],
+        ['id' => 'AN07', 'page' => 'Hlm. 25 & 37 · Q08', 'title' => 'Pembentukan & Ikatan Silang Fibrin','mode' => 'Netral & Materi',      'img' => 'images/ar/an07.png', 'video' => 'videos/ar/an07.mp4', 'desc' => 'Versi jaring netral untuk kuis h. 25, dan tahap stabilisasi ikatan silang oleh faktor XIIIa di h. 37.'],
+        ['id' => 'AN08', 'page' => 'Hlm. 39 → 38',       'title' => 'Fibrinolisis & Penguraian Bekuan',  'mode' => 'Materi Glosarium',     'img' => 'images/ar/an08.png', 'video' => 'videos/ar/an08.mp4', 'desc' => 'Bidang irisan transparan membandingkan jaring fibrin utuh dan jaring yang diuraikan plasmin.'],
     ];
 
     $gdriveFolder = 'https://drive.google.com/drive/folders/1saxScUUyMUs2frUAHWCLRaMcys6NfvEl?usp=sharing';
@@ -31,7 +31,7 @@
         <p class="eyebrow">Cerita-kuis hemostasis · Telkom University</p>
         <h1>Amati, pilih,<br>lalu ikuti ceritanya.</h1>
         <p>Ikuti pengamatan Nara tentang respons tubuh setelah pembuluh terluka. Pilihan di setiap halaman membawa Anda ke bukti, materi, model 3D AR, atau kuis berikutnya.</p>
-        <div class="actions">
+        <div class="actions hero-actions">
             <a href="{{ route('book.index') }}" class="button primary">Buka e-book</a>
             <a href="{{ auth()->check() ? route('portal') : route('login') }}" class="button">Masuk ruang kelas</a>
             <a href="{{ route('app.show') }}" class="button ghost">Unduh App AR</a>
@@ -116,7 +116,7 @@
                     data-ar-mode="{{ $ar['mode'] }}"
                     data-ar-desc="{{ $ar['desc'] }}"
                     data-ar-img="{{ asset($ar['img']) }}"
-                    data-ar-video="https://drive.google.com/file/d/{{ $ar['drive_id'] }}/preview">
+                    data-ar-video="{{ asset($ar['video']) }}">
                 <strong>{{ $ar['id'] }}</strong>
                 <span>{{ $ar['page'] }}</span>
             </button>
@@ -125,12 +125,15 @@
 
     <div class="ar-stage-card">
         <div class="ar-stage-visual is-video" data-ar-stage>
-            <iframe src="https://drive.google.com/file/d/{{ $arShowcase[0]['drive_id'] }}/preview"
-                    title="Video Animasi 3D {{ $arShowcase[0]['id'] }} - {{ $arShowcase[0]['title'] }}"
-                    allow="autoplay; fullscreen"
-                    allowfullscreen
-                    loading="lazy"
-                    data-ar-video-frame></iframe>
+            <video controls
+                   playsinline
+                   preload="metadata"
+                   poster="{{ asset($arShowcase[0]['img']) }}"
+                   aria-label="Video Animasi 3D {{ $arShowcase[0]['id'] }} - {{ $arShowcase[0]['title'] }}"
+                   data-ar-video-player>
+                <source src="{{ asset($arShowcase[0]['video']) }}" type="video/mp4">
+                Browser Anda tidak mendukung pemutar video HTML5.
+            </video>
             <img src="{{ asset($arShowcase[0]['img']) }}"
                  alt="{{ $arShowcase[0]['id'] }} - {{ $arShowcase[0]['title'] }}"
                  data-ar-preview
@@ -179,7 +182,7 @@
         </article>
         <article class="credit-card">
             <span class="credit-role">Learning Materials</span>
-            <h3>dr. Karina &amp; dr. Nur Hasanah, M.Biomed</h3>
+            <h3>dr. Nur Hasanah, M.Biomed</h3>
             <p class="muted">Penyusunan dan peninjauan materi klinis hemostasis &amp; kaskade koagulasi.</p>
         </article>
     </div>

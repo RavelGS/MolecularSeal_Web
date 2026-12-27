@@ -9,9 +9,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('molecular.css') }}">
+    <link rel="stylesheet" href="{{ asset('molecular.css') }}?v={{ filemtime(public_path('molecular.css')) }}">
     <script defer src="{{ asset('qrcode.js') }}"></script>
-    <script defer src="{{ asset('molecular.js') }}"></script>
+    <script defer src="{{ asset('molecular.js') }}?v={{ filemtime(public_path('molecular.js')) }}"></script>
 </head>
 <body>
 <div class="vascular-backdrop" aria-hidden="true">
@@ -97,15 +97,38 @@
         </svg>
     </div>
 </div>
-<header class="site-header">
+<header class="site-header" data-site-header>
     <div class="wrap masthead">
         <a class="brand" href="{{ route('home') }}">
             <img class="brand-mark-img" src="{{ asset('images/logo-molecular-seal.png') }}" alt="Logo Molecular Seal">
             <span><strong>Molecular Seal</strong><small>Buku interaktif &amp; portal hemostasis</small></span>
         </a>
-        <div class="header-right">
+        <div class="mobile-header-actions">
+            @auth
+                <a class="button primary small mobile-cta" href="{{ route('portal') }}">{{ auth()->user()->role === 'editor' ? 'Konten' : 'Kelas' }}</a>
+            @else
+                <a class="button primary small mobile-cta" href="{{ route('login') }}">Masuk</a>
+            @endauth
+            <button type="button"
+                    class="nav-toggle"
+                    data-nav-toggle
+                    aria-expanded="false"
+                    aria-controls="site-nav-panel"
+                    aria-label="Buka menu navigasi">
+                <svg class="icon-menu" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6l-12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+        </div>
+        <div class="header-right" id="site-nav-panel" data-nav-panel>
             <nav class="navigation" aria-label="Navigasi utama">
                 <a href="{{ route('book.index') }}" @if(request()->routeIs('book.*')) aria-current="page" @endif>E-book</a>
+                @if(\Illuminate\Support\Facades\Route::has('companion.index'))
+                    <a href="{{ route('companion.index') }}" @if(request()->routeIs('companion.*')) aria-current="page" @endif>Pendamping</a>
+                @endif
                 <a href="{{ route('tutorial') }}" @if(request()->routeIs('tutorial')) aria-current="page" @endif>Tutorial</a>
                 <a href="{{ route('app.show') }}" @if(request()->routeIs('app.*')) aria-current="page" @endif>Unduh App</a>
                 @can('manage', \App\Models\PublicCatalogCase::class)
@@ -118,7 +141,7 @@
                     <a href="{{ route('portal') }}" @if(request()->routeIs('portal','editor.index','editor.show','assignments.results','attempt.*')) aria-current="page" @endif>{{ auth()->user()->role === 'editor' ? 'Konten' : 'Ruang kelas' }}</a>
                     <form action="{{ route('logout') }}" method="post">@csrf<button class="button small" type="submit">Keluar</button></form>
                 @else
-                    <a class="button small" href="{{ route('login') }}">Masuk</a>
+                    <a class="button small nav-login-btn" href="{{ route('login') }}">Masuk</a>
                 @endauth
             </nav>
             <div class="inst-logos" aria-label="Telkom University dan Program Studi">
@@ -142,19 +165,21 @@
 <footer class="site-footer">
     <div class="wrap footer-inner">
         <div class="footer-brand">
-            <img class="brand-mark-img" src="{{ asset('images/logo-molecular-seal.png') }}" alt="Logo Molecular Seal">
-            <div class="footer-logos">
-                <img src="{{ asset('images/logo-telkom.png') }}" alt="Telkom University">
-                <img src="{{ asset('images/logo-prodi.png') }}" alt="Logo Program Studi">
+            <div class="footer-logo-row">
+                <img class="brand-mark-img" src="{{ asset('images/logo-molecular-seal.png') }}" alt="Logo Molecular Seal">
+                <div class="footer-logos">
+                    <img src="{{ asset('images/logo-telkom.png') }}" alt="Telkom University">
+                    <img src="{{ asset('images/logo-prodi.png') }}" alt="Logo Program Studi">
+                </div>
             </div>
-            <div>
+            <div class="footer-brand-copy">
                 <strong>Molecular Seal</strong>
                 <p>Buku cerita-kuis interaktif &amp; portal hemostasis</p>
             </div>
         </div>
         <div class="footer-meta">
             <span>Project AR · PWI 2 · PPBM · By Panitia OKKE · <button type="button" class="link-button" data-open-dialog="about-architecture">Arsitektur sistem</button></span>
-            <span>&copy; {{ date('Y') }} Molecular Seal · MS60 Refactor Navigasi</span>
+            <span>&copy; {{ date('Y') }} Molecular Seal · MS60 FK-R1</span>
         </div>
     </div>
 </footer>

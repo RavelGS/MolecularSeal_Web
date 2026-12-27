@@ -5,6 +5,8 @@ use App\Http\Controllers\AttemptController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\CatalogEditorController;
 use App\Http\Controllers\ClassroomController;
+use App\Http\Controllers\CompanionRunController;
+use App\Http\Controllers\CompanionWebController;
 use App\Http\Controllers\EditorController;
 use App\Http\Controllers\SessionController;
 use App\Models\PublicCatalogCase;
@@ -12,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'home')->name('home');
 Route::view('/tutorial', 'tutorial')->name('tutorial');
+Route::get('/pendamping', [CompanionWebController::class, 'index'])->name('companion.index');
 Route::get('/app', [AppReleaseController::class, 'show'])->name('app.show');
 Route::get('/app/download', [AppReleaseController::class, 'download'])->name('app.download');
 Route::get('/ebook', [BookController::class, 'index'])->name('book.index');
@@ -43,6 +46,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/sesi/{attempt}/jawab', [AttemptController::class, 'answer'])->name('attempt.answer');
     Route::post('/sesi/{attempt}/kirim', [AttemptController::class, 'submit'])->name('attempt.submit');
     Route::get('/sesi/{attempt}/hasil', [AttemptController::class, 'result'])->name('attempt.result');
+    Route::get('/pendamping/runs', [CompanionRunController::class, 'index'])->name('companion.runs.index');
+    Route::get('/pendamping/runs/{runUuid}', [CompanionRunController::class, 'show'])->name('companion.runs.show');
+    Route::put('/pendamping/runs/{runUuid}', [CompanionRunController::class, 'upsert'])->name('companion.runs.upsert');
+    Route::delete('/pendamping/runs/{runUuid}', [CompanionRunController::class, 'destroy'])->name('companion.runs.destroy');
     Route::get('/konten', [EditorController::class, 'index'])->name('editor.index');
     Route::post('/konten/baru', [EditorController::class, 'storeNew'])->name('editor.store');
     Route::post('/konten/{version}/draf', [EditorController::class, 'draft'])->name('editor.draft');

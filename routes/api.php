@@ -4,6 +4,7 @@ use App\Http\Controllers\AttemptController;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\ClassroomController;
 use App\Http\Controllers\ClassroomGuestController;
+use App\Http\Controllers\CompanionRunController;
 use App\Http\Controllers\PublicCatalogController;
 use App\Http\Controllers\SessionController;
 use App\Http\Middleware\RequirePortalUser;
@@ -51,6 +52,12 @@ Route::name('api.')->middleware('throttle:120,1,molecular-api:')->group(function
         Route::get('/assignments/{assignment}/results', [ClassroomController::class, 'results'])->name('assignments.results');
         Route::post('/assignments/{assignment}/start', [AttemptController::class, 'apiStart'])->name('attempt.start');
         Route::post('/assignments/{assignment}/sync', [AttemptController::class, 'sync'])->name('attempt.sync');
+
+        // Bidirectional Companion R1 cloud sync (HP Unity <-> Web, student-owned)
+        Route::get('/me/companion-runs', [CompanionRunController::class, 'index'])->name('companion.index');
+        Route::get('/me/companion-runs/{runUuid}', [CompanionRunController::class, 'show'])->name('companion.show');
+        Route::put('/me/companion-runs/{runUuid}', [CompanionRunController::class, 'upsert'])->name('companion.upsert');
+        Route::delete('/me/companion-runs/{runUuid}', [CompanionRunController::class, 'destroy'])->name('companion.destroy');
     });
 });
 
