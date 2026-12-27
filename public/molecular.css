@@ -18,9 +18,9 @@
     --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scrollbar-gutter: stable; overflow-y: scroll; }
+html { scrollbar-gutter: stable; overflow-x: clip; }
 [hidden] { display: none !important; }
-body { margin: 0; color: var(--ink); background: var(--paper); font: 15.5px/1.6 var(--sans); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body { margin: 0; color: var(--ink); background: var(--paper); font: 15.5px/1.6 var(--sans); min-height: 100vh; display: flex; flex-direction: column; overflow-x: clip; -webkit-font-smoothing: antialiased; }
 a { color: var(--accent); text-underline-offset: .2em; }
 h1, h2, h3, p, figure, dl, dd { margin: 0; }
 h1, h2, h3 { font-family: var(--serif); line-height: 1.12; letter-spacing: -.025em; overflow-wrap: anywhere; }
@@ -45,7 +45,7 @@ code { overflow-wrap: anywhere; font-family: var(--mono); font-size: .84em; back
 .wrap { width: min(1080px, calc(100% - 36px)); margin-inline: auto; }
 section[id] { scroll-margin-top: 78px; }
 .site-header, .site-footer { position: relative; z-index: 2; background: var(--surface); border-block-end: 1px solid var(--line); }
-.site-header { position: sticky; top: 0; z-index: 40; background: rgba(255, 253, 248, .94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: box-shadow .18s ease, border-color .18s ease; }
+.site-header { position: -webkit-sticky; position: sticky; top: 0; z-index: 40; background: rgba(255, 253, 248, .94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: box-shadow .18s ease, border-color .18s ease; }
 .site-header.is-scrolled { box-shadow: 0 6px 20px rgba(22, 40, 59, .08); border-block-end-color: #ced9d0; }
 .site-footer { margin-top: auto; border-block: 1px solid var(--line) 0; color: var(--muted); font-size: .85rem; }
 .main { position: relative; z-index: 2; display: grid; align-content: start; gap: 18px; padding-block: clamp(20px, 3.6vw, 40px); }
