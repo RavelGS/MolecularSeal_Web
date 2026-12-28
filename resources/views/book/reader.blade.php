@@ -11,8 +11,10 @@
         19 => ['code' => 'AN05', 'title' => 'Dua Jalur, Satu Titik Temu'],
         21 => ['code' => 'AN06', 'title' => 'Kompleks Protrombinase'],
         25 => ['code' => 'AN07', 'title' => 'Pembentukan Fibrin (Netral)'],
+        36 => ['code' => 'AN05', 'title' => 'Dua Pemicu Pembekuan (Ulasan)'],
         37 => ['code' => 'AN07', 'title' => 'Stabilisasi Ikatan Silang XIIIa'],
         39 => ['code' => 'AN08', 'title' => 'Fibrinolisis & Penguraian'],
+        61 => ['code' => 'AN09', 'title' => 'Vasokonstriksi Pembuluh'],
     ];
     $availableAr = collect($arPages)->filter(fn ($info, $pg) => $numbers->contains($pg));
     $currentAr = $arPages[$number] ?? null;

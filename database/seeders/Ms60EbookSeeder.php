@@ -30,9 +30,11 @@ class Ms60EbookSeeder extends Seeder
             throw new RuntimeException('Ekspor PPTX dahulu dengan scripts/export-ms60-ebook.ps1.');
         }
         $pages = json_decode($manifest, true, flags: JSON_THROW_ON_ERROR);
-        if (array_column($pages, 'number') !== range(0, 60)
+        $pageNumbers = array_column($pages, 'number');
+        $validRange = $pageNumbers === range(0, 63) || $pageNumbers === range(0, 60);
+        if (!$validRange
             || array_sum(array_map(fn (array $page): int => count($page['links']), $pages)) < 235) {
-            throw new RuntimeException('E-book harus memuat sampul, halaman 1–60, dan minimal 235 tautan.');
+            throw new RuntimeException('E-book harus memuat sampul, halaman 1-60 atau 1-63, dan minimal 235 tautan.');
         }
         foreach ($pages as $i => $page) {
             $path = "books/ms60-ebook/{$page['number']}.png";
@@ -70,12 +72,12 @@ class Ms60EbookSeeder extends Seeder
         }
         $catalog['content_version'] = BookVersion::MS60_EBOOK;
         $catalog['reader_entry'] = 0;
-        $catalog['source'] = 'Molecular Seal MS60 - Refactor Navigasi.pptx';
+        $catalog['source'] = 'Molecular Seal MS60-FK-R1 (Figma)';
         $catalog['routing_pages'] = $routing60;
 
         DB::transaction(function () use ($pages, $catalog): void {
             $edition = BookVersion::updateOrCreate(['slug' => BookVersion::MS60_EBOOK], [
-                'title' => 'MS60 · Refactor Navigasi',
+                'title' => 'MS60 · FK-R1',
                 'status' => 'published',
                 'assignable' => true,
                 'catalog' => $catalog,
@@ -85,6 +87,7 @@ class Ms60EbookSeeder extends Seeder
             }
         });
         $linkCount = array_sum(array_map(fn (array $page): int => count($page['links']), $pages));
-        $this->command->info("MS60 terpasang: sampul, 60 halaman, {$linkCount} tautan.");
+        $maxPage = max($pageNumbers);
+        $this->command->info("MS60 terpasang: sampul, {$maxPage} halaman, {$linkCount} tautan.");
     }
 }

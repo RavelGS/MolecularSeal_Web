@@ -185,7 +185,7 @@
             if (!attemptSubmitted && [41, 42, 43, 46, 47, 48, 52].includes(pNum)) return '';
             return attemptPageTpl.replace('__PAGE__', String(pNum));
         }
-        if (ebookBase && pNum <= 60) return `${ebookBase}/${pNum}`;
+        if (ebookBase && pNum <= 63) return `${ebookBase}/${pNum}`;
         return '';
     };
 
